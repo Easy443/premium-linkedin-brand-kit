@@ -61,6 +61,19 @@ Plugins that were also used but install from marketplaces (not copied here):
 | `threads-carousel` | Optional / related | Convert text posts into visual carousel images or presentations for Threads, Instagram, LinkedIn, TikTok, YouTube. | MIT, (c) 2026 Ilya Chernetskiy |
 | `ugc-video-editor` | Talking-head reels | Edit raw UGC / talking-head / selfie clips into captioned, branded vertical reels using the local toolkit in ~/video-toolkit (auto-editor silence cutting,… | local copy |
 
+## Video skills to add (install from their own repos)
+
+These are open-source and actively maintained, so install them from source to stay up to date. They keep their own MIT licences.
+
+| Skill | Best for | Install |
+|---|---|---|
+| **ghost-editor** ([kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor), 1.3k stars) | Raw talking-head clips to finished vertical reels: best takes, pause trimming, word-timed captions that avoid the face, B-roll, sound effects, music, 19 named styles with matching transitions | `git clone https://github.com/kurbaitaev/ghost-editor ~/.claude/skills/ghost-editor`, then follow its `docs/INSTALL.md`: Homebrew + `brew install ffmpeg node`, `pip install openai-whisper numpy opencv-python pillow google-genai`, `python3 scripts/library_restore.py`, and an optional free Gemini key. Mac with Apple silicon. |
+| **remotion-motion-graphics** ([haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill), 1.8k stars) | Branded motion graphics and animated posts: spring easing, staggered entrances, grading, grain, 17 ready-made components (transitions, Ken Burns, counters, captions), render checks | `git clone https://github.com/haidrrrry/claude-remotion-skill /tmp/crs && cp -R /tmp/crs/remotion-motion-graphics ~/.claude/skills/` |
+
+Worth knowing for bigger productions: [calesthio/OpenMontage](https://github.com/calesthio/OpenMontage) (87k stars, AGPL-3.0; full trailers and documentaries, can copy the pacing of a reference reel, some tools inside are paid) and [digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) (3k stars, MIT; script to voiceover to music to render, needs a cloud GPU account).
+
+**Which to use:** the client talking to camera → ghost-editor. Animated, branded, text-led posts (like the "2am DM" video) → remotion-motion-graphics plus the `remotion-*` skills.
+
 **Notes**
 - `logo-design` normally ships a library of 1,400+ real company logos for reference. It is **removed here** because those are other companies' trademarks; the skill still works, the `search_library.py` step just returns nothing. Re-install the full skill privately if you want the library.
 - `social-graphics` and `logo-generator` can call FAL.ai for image generation; put your own key in an `.env` (never commit it). See `skills/logo-generator/.env.example`.

@@ -661,7 +661,7 @@ cd video-studio && npm run dev         # Remotion Studio preview
 npx remotion render DmVideo out/post-04-silent.mp4 --codec=h264
 ```
 
-For talking-head/UGC clips (filmed by the client), use a captioning pipeline: Whisper transcription → word-level captions → branded lower thirds (see `remotion-dev/template-tiktok` in section 15).
+For talking-head/UGC clips (filmed by the client), use **ghost-editor**, and for animated branded posts use **remotion-motion-graphics** (install steps in `SKILLS.md`). The manual fallback is a captioning pipeline: Whisper transcription → word-level captions → branded lower thirds (see `remotion-dev/template-tiktok` in section 15).
 
 ---
 
