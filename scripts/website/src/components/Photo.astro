@@ -1,0 +1,35 @@
+---
+// A responsive photo with a tiny blurred preview painted behind it, so the space is never blank while the real image loads.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import lqip from '../lqip.json';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  position?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt, widths, sizes, position = '50% 50%', eager = false, class: cls } = Astro.props;
+
+// Match the preview by the original file name (e.g. "stock/pro-brand.jpg" for /_astro/pro-brand.HASH.jpg).
+const file = decodeURIComponent(src.src.split('?')[0].split('/').pop() ?? '');
+const key = Object.keys(lqip).find((k) => file.startsWith(k.split('/').pop()!.replace(/\.[^.]+$/, '') + '.'));
+const preview = key ? (lqip as Record<string, string>)[key] : undefined;
+const style = `object-position:${position};` + (preview ? `background:var(--biscuit-deep, #E8D8C4) url(${preview}) ${position}/cover no-repeat;` : '');
+---
+<Image
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes}
+  quality={72}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding={eager ? 'sync' : 'async'}
+  class={cls}
+  style={style}
+/>

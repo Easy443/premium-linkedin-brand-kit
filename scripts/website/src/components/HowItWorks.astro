@@ -1,0 +1,160 @@
+---
+// The loop, drawn large. Four stops show how marketing and AI feed each other.
+// Every stop is open and readable in order; the ring beside them follows along as you scroll.
+const stops = [
+  {
+    title: 'Get seen',
+    kind: 'Marketing',
+    body: 'Content and ads with a clear look and voice put your brand in front of the right people, again and again.',
+    does: ['Shape your brand look, voice and message', 'Plan and make posts, carousels and short videos', 'Run Meta ads aimed at people ready to buy'],
+    get: 'People start recognising your brand in their feed.',
+  },
+  {
+    title: 'Start conversations',
+    kind: 'Marketing',
+    body: 'Every post points somewhere: a DM, a form, a booking. Attention turns into enquiries you can act on.',
+    does: ['Add a clear next step to every post and ad', 'Set up lead forms, DM keywords and booking links', 'Tune your profile or page so visitors know what to do'],
+    get: 'Enquiries arrive in one place, ready to answer.',
+  },
+  {
+    title: 'AI follows up',
+    kind: 'Automation',
+    body: 'Automations reply in minutes, answer common questions, send the next email and book the call, even at 2am.',
+    does: ['Instant replies to new DMs and form enquiries', 'AI answers for the questions you get every day', 'Follow-up emails and reminders until they book or buy'],
+    get: 'No lead waits, and you stop copying and pasting.',
+  },
+  {
+    title: 'Customers come back',
+    kind: 'Automation',
+    body: 'Onboarding and email keep customers buying and talking about you, which gives your next round of content something to say.',
+    does: ['Welcome and onboarding messages for every new customer', 'Repeat-purchase emails and review requests', 'A monthly look at what worked, fed into the next round'],
+    get: 'Repeat buyers, referrals and real stories for your content.',
+  },
+];
+// Positions on the ring (degrees, 0 = 3 o'clock, clockwise). The gap and dot sit between stop 4 and stop 1.
+const angles = [0, 90, 180, 270];
+const R = 44;
+const pos = angles.map((a) => {
+  const r = (a * Math.PI) / 180;
+  return { x: 50 + R * Math.cos(r), y: 50 + R * Math.sin(r) };
+});
+---
+<section class="how dark" id="how">
+  <div class="wrap">
+    <div class="how-head">
+      <h2>How it works: marketing and AI in one loop</h2>
+      <p class="lede">Most people treat marketing and automation as separate jobs. I build them as one loop: marketing brings people in, automation looks after them, and every round makes the next one easier.</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="ring-col" aria-hidden="true">
+        <div class="ring-sticky">
+          <svg viewBox="0 0 100 100" class="big-ring">
+            <path d="M 91.4 34.9 A 44 44 0 1 1 72.0 11.9" />
+            <circle class="gap-dot" cx="83.2" cy="21.2" r="2.6" />
+            {pos.map((p, i) => (
+              <g class:list={['node', { on: i === 0 }]} data-i={i}>
+                <circle cx={p.x} cy={p.y} r="5.4" />
+                <text x={p.x} y={p.y + 1.9} text-anchor="middle">{i + 1}</text>
+              </g>
+            ))}
+          </svg>
+          <p class="ring-label" data-ring-label>{stops[0].title}</p>
+        </div>
+      </div>
+
+      <ol class="stops">
+        {stops.map((s, i) => (
+          <li class:list={['stop', { on: i === 0 }]} data-i={i} data-title={s.title}>
+            <div class="stop-head">
+              <span class="num">{i + 1}</span>
+              <div>
+                <p class="kind">{s.kind}</p>
+                <h3>{s.title}</h3>
+              </div>
+            </div>
+            <p class="stop-body">{s.body}</p>
+            <div class="stop-detail">
+              <div>
+                <p class="detail-title">What I do</p>
+                <ul>{s.does.map((d) => <li>{d}</li>)}</ul>
+              </div>
+              <div class="get">
+                <p class="detail-title">What you get</p>
+                <p>{s.get}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="again">Then it starts again at step 1, with more to say and more people listening.</p>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('how');
+  if (root && 'IntersectionObserver' in window) {
+    const stops = Array.from(root.querySelectorAll<HTMLElement>('.stop'));
+    const nodes = Array.from(root.querySelectorAll<SVGGElement>('.node'));
+    const label = root.querySelector<HTMLElement>('[data-ring-label]');
+    const select = (i: number) => {
+      stops.forEach((s, j) => s.classList.toggle('on', i === j));
+      nodes.forEach((n, j) => n.classList.toggle('on', i === j));
+      if (label) label.textContent = stops[i].dataset.title ?? '';
+    };
+    // Highlight the step crossing the middle of the screen.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) select(Number((e.target as HTMLElement).dataset.i)); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    stops.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .how { padding: clamp(72px, 10vw, 128px) 0; }
+  .how-head { max-width: 760px; }
+  .how-head .lede { margin-top: var(--space-6); }
+  .how-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); margin-top: var(--space-16); }
+
+  .ring-sticky { position: sticky; top: 140px; max-width: 420px; }
+  .big-ring { width: 100%; height: auto; overflow: visible; }
+  .big-ring path { fill: none; stroke: var(--caramel); stroke-width: 1.1; stroke-linecap: round; }
+  .gap-dot { fill: var(--zest); }
+  .node circle { fill: var(--espresso); stroke: var(--caramel); stroke-width: .8; transition: fill .3s ease, stroke .3s ease; }
+  .node text { fill: var(--caramel); font: 400 5.2px var(--font-display); transition: fill .3s ease; }
+  .node.on circle { fill: var(--zest); stroke: var(--zest); }
+  .node.on text { fill: var(--espresso); }
+  .ring-label { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 34px); color: var(--biscuit); padding: 0 22%; line-height: 1.15; }
+
+  .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+  .stop { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--espresso-raised); border-radius: var(--radius-lg); transition: border-color .3s ease, background-color .3s ease; }
+  .stop.on { border-color: color-mix(in srgb, var(--caramel) 55%, transparent); background: var(--espresso-raised); }
+  .stop-head { display: flex; align-items: center; gap: var(--space-4); }
+  .num { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--caramel); font-family: var(--font-display); font-size: 22px; color: var(--caramel); transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+  .stop.on .num { background: var(--zest); border-color: var(--zest); color: var(--espresso); }
+  .kind { font-size: 14px; color: var(--caramel); }
+  .stop h3 { font-size: clamp(26px, 2.6vw, 34px); color: var(--biscuit); }
+  .stop-body { margin-top: var(--space-4); color: var(--caramel); max-width: 56ch; }
+  .stop-detail { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--espresso-raised); }
+  .stop.on .stop-detail { border-top-color: color-mix(in srgb, var(--caramel) 30%, transparent); }
+  .detail-title { font-weight: 600; font-size: 15px; color: var(--biscuit); margin-bottom: var(--space-3); }
+  .stop-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .stop-detail li { position: relative; padding-left: 22px; font-size: 16px; color: var(--caramel); }
+  .stop-detail li::before { content: ''; position: absolute; left: 1px; top: .55em; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--caramel); }
+  .get { padding: var(--space-4); border-radius: var(--radius-md); background: color-mix(in srgb, var(--biscuit) 8%, transparent); }
+  .get p:last-child { color: var(--biscuit); font-size: 17px; }
+
+  .again { margin-top: var(--space-12); display: flex; align-items: center; gap: var(--space-4); color: var(--caramel); font-size: 18px; }
+  .again::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--zest); }
+
+  @media (max-width: 900px) {
+    .how-grid { grid-template-columns: 1fr; }
+    .ring-col { display: none; }
+    .stop-detail { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stop, .num, .node circle, .node text { transition: none; }
+  }
+</style>

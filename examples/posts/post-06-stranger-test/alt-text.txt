@@ -1,0 +1,1 @@
+Carousel titled 'The stranger test'. Seven pages showing a simple profile layout with one part highlighted on each page: photo, headline, banner, featured post and brand look, with a short tip for each.

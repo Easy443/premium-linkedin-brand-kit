@@ -1,0 +1,83 @@
+---
+import logo from '../assets/lockup-horizontal-notag-colour.svg';
+interface Props { ctaHref: string; ctaExternal: boolean; }
+const { ctaHref, ctaExternal } = Astro.props;
+const ext = ctaExternal ? { target: '_blank', rel: 'noopener' } : {};
+const links = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/#work', label: 'Work with me' },
+  { href: '/#about', label: 'About' },
+  { href: '/#faq', label: 'FAQ' },
+];
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Kaothar Oladosu, home">
+      <img src={logo.src} width="186" height="46" alt="Kaothar Oladosu" />
+    </a>
+    <nav class="desk-nav" aria-label="Main">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn btn-primary btn-sm desk-cta" href={ctaHref} {...ext}>Book a call</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span class="sr-only">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+    <nav aria-label="Mobile">
+      <ul>{links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn btn-primary" href={ctaHref} {...ext}>Book a call</a>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const setOpen = (open: boolean) => {
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--biscuit) 90%, transparent); backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+  .site-header.scrolled { border-bottom-color: var(--line); }
+  .bar { display: flex; align-items: center; gap: var(--space-6); height: 76px; }
+  .brand img { height: 38px; width: auto; }
+  .desk-nav { margin-left: auto; }
+  .desk-nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .desk-nav a { text-decoration: none; font-size: 16px; padding: 10px 2px; }
+  .desk-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .btn-sm { min-height: 44px; padding: 0 var(--space-4); font-size: 16px; }
+
+  .menu-btn { display: none; margin-left: auto; width: 48px; height: 48px; border: 0; background: transparent; cursor: pointer; border-radius: var(--radius-full); }
+  .bars { display: grid; gap: 7px; width: 24px; margin: 0 auto; }
+  .bars span { display: block; height: 2px; background: var(--espresso); border-radius: 2px; transition: transform .25s ease; }
+  .menu-btn[aria-expanded='true'] .bars span:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .bars span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+  /* The header blur makes it the containing block, so give the panel an explicit height. */
+  .mobile-menu { position: fixed; top: 76px; left: 0; right: 0; height: calc(100dvh - 76px); overflow-y: auto; background: var(--biscuit); padding: var(--space-8) var(--gutter); display: flex; flex-direction: column; gap: var(--space-8); }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu ul { list-style: none; margin: 0; padding: 0; }
+  .mobile-menu li { border-bottom: 1px solid var(--line); }
+  .mobile-menu a:not(.btn) { display: block; padding: var(--space-4) 0; font-family: var(--font-display); font-size: 30px; text-decoration: none; }
+
+  @media (max-width: 960px) {
+    .desk-nav, .desk-cta { display: none; }
+    .menu-btn { display: block; }
+    .brand img { height: 34px; }
+  }
+</style>

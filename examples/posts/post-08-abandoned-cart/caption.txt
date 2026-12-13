@@ -1,0 +1,26 @@
+About 7 in 10 online shopping carts are left behind before checkout.
+
+That's the average across 50 studies collected by the Baymard Institute.
+
+Most of those people weren't saying no. They got distracted, wanted to compare prices, or had a question nobody answered.
+
+If your store doesn't send an abandoned cart email, those sales just disappear.
+
+A simple setup I'd start with:
+
+1. About an hour later: a friendly reminder with a photo of what they left. No discount yet.
+2. The next day: answer the doubt. Delivery times, returns, real reviews.
+3. A day or two after that: one last nudge. Free delivery or a small code, only if it fits your margins.
+
+Three rules that keep it working:
+• Stop the emails the moment they buy
+• One clear button in every email
+• Write like a person, not a robot
+
+You set it up once in Klaviyo, Mailchimp or your store's own email tool, and it runs every day after that.
+
+Swipe through to see what each email looks like.
+
+Does your store send an abandoned cart email yet?
+
+#Ecommerce #EmailMarketing #Shopify
