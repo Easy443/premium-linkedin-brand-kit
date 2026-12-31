@@ -33,6 +33,10 @@ It comes from a real client build, done with Claude Code.
 - **`/premium-brand-builder`:** the master run sheet. It walks the whole build phase by phase and stops for approval at each gate.
 - **`/brand-art-director`:** makes sure every brand looks different. It sweeps 70+ inspiration archives, checks a log of past brands, and gives three distinct directions for the client to pick from before any design starts.
 
+## Finding clients once the profile is ready
+
+- **`/li-leads`:** finds people who just posted about a moment when they need what you sell. It works for any LinkedIn profile: fill in one setup sheet with your offer, and it builds the search phrases around it. Firecrawl searches public posts, so your own account is not used for searching, and you send every comment and invite yourself. Needs a Firecrawl account with credits.
+
 ## Order of work
 
 ```text

@@ -32,6 +32,7 @@ Plugins that were also used but install from marketplaces (not copied here):
 | `li-comment` | Optional / related | Write comments on other people's LinkedIn posts that read as a person with an | local copy |
 | `li-dm` | Optional / related | Write connection notes and DM follow-ups that get replies - the 200-character | local copy |
 | `li-human` | Humanised every caption and profile text | Strip the machine fingerprint out of any draft - em dashes, AI slop words, | local copy |
+| `li-leads` | Finding clients after the profile is ready | Find potential clients from public LinkedIn posts with Firecrawl, for any profile and any offer: setup sheet, search phrases, filters, comment and invite notes, a repeat checker and a phone-friendly list page | written for this kit |
 | `li-inbox` | Optional / related | Triage the LinkedIn inbox - sort connection requests and DMs into leads, | local copy |
 | `li-plan` | 10-post plan | Build the week on LinkedIn - what to post, when to post it, and who to engage | local copy |
 | `li-post` | Every post caption | Write a LinkedIn post from a raw idea using 21 proven hook formulas, in the | local copy |
